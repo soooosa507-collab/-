@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>محاضرة كلية الأعمال</title>
+<!-- مكتبة PptxGenJS من CDN الآمن -->
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.14.0/dist/pptxgen.bundle.js"></script>
+<style>
+body{
+    background:#0e2244;
+    color:#fff;
+    font-family:"Tajawal",sans-serif;
+    text-align:center;
+    direction:rtl;
+    padding:60px;
+}
+button{
+    font-size:18px;
+    padding:14px 34px;
+    background:#f8dc7c;
+    color:#0e2244;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:700;
+}
+#status{margin-top:20px;color:#f8dc7c}
+</style>
+</head>
+<body>
+<h1>🎓 إنشاء عرض PowerPoint بعنوان "9 أسرار للدخول إلى سوق العمل"</h1>
+<button id="download">تحميل العرض 📥</button>
+<p id="status"></p>
+
+<script>
+document.getElementById("download").addEventListener("click", async ()=>{
+  const status=document.getElementById("status");
+  status.textContent="⏳ جاري إنشاء العرض...";
+  try{
+    const pptx=new PptxGenJS();
+    const deepBlue={type:"solid",color:"0e2244"};
+    const gold="F8DC7C";
+    const white="FFFFFF";
+
+    function addSlide(title,arr){
+      const slide=pptx.addSlide();
+      slide.background={fill:deepBlue};
+      slide.addText(title,{x:0.5,y:0.5,w:9,fontSize:30,bold:true,color:gold,align:"center"});
+      let y=1.8;
+      arr.forEach(t=>{
+        slide.addText(t,{x:1,y:y,w:8,fontSize:18,color:white,bullet:true,align:"right"});
+        y+=1;
+      });
+    }
+
+    addSlide("كلية الأعمال ترحب بكم 🤝",["محاضرة: 9 أسرار للدخول إلى سوق العمل","قدّمها: د. [اسم المحاضر]"]);
+    addSlide("السر الأول 💡",["ابدأ قبل التخرج.","أنشئ سيرتك الذاتية الآن.","تدرّب مبكرًا على المقابلات.","ابحث عن تدريب تطبيقي."]);
+    addSlide("السر الثاني 🗣️",["اللغة وسيلة وليست غاية.","مارس المحادثة الواقعية أكثر من الدراسة النظرية."]);
+    addSlide("الخلاصة 🔑",["ابنِ نفسك.","ثق بقدرتك.","تعلّم باستمرار.","شبكتك مفتاح فرصك."]);
+
+    await pptx.writeFile({fileName:"محاضرة_كلية_الأعمال.pptx"});
+    status.textContent="✅ تم التحميل! تحقق من مجلد التنزيلات.";
+  }catch(err){
+    status.textContent="❌ حدث خطأ: "+err.message;
+    console.error(err);
+  }
+});
+</script>
+</body>
+</html>
